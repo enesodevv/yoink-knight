@@ -2,6 +2,8 @@
 
 Silahsız bir şövalyesin: üstüne atılanı son anda kap, geri fırlat. Tarayıcıda oynanan piksel arena oyunu.
 
+Oyna: https://play.enesodev.com
+
 - `public/index.html`: oyunun tamamı
 - `src/worker.js`: skor servisi (Cloudflare Workers + D1)
 - `src/kurallar.js`: takma ad, gün ve puan denetimi
@@ -30,11 +32,11 @@ Sunucu açıkken `npm run test:api`. Dakikada 5 katılım sınırı olduğu içi
 
 ## Yayınla
 
-1. https://dash.cloudflare.com adresinde ücretsiz hesap aç.
-2. `npx wrangler login` ile giriş yap.
-3. `npm run yayinla`. İlk yayında veritabanı kendiliğinden oluşur, kimliği `wrangler.jsonc` dosyasına yazılır. Bu değişikliği repoya ekle.
+```bash
+npm run yayinla
+```
 
-Oyunda değişiklik yapınca yalnızca 3. adımı tekrarla, skorlar korunur.
+Bu bilgisayarda ilk kez yayınlıyorsan önce `npx wrangler login` ile enesodev.com'un bulunduğu Cloudflare hesabına gir. Skorlar her yayında korunur. Adres ve veritabanı `wrangler.jsonc` içinde.
 
 ## Skorlar
 
