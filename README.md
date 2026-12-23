@@ -7,6 +7,10 @@ Silahsız bir şövalyesin: üstüne atılanı son anda kap, geri fırlat. Taray
 - `src/kurallar.js`: takma ad, gün ve puan denetimi
 - `arsiv/`: claude.ai sürümü ve ilk oyun denemesi, yayına girmez
 
+## Diller
+
+Türkçe ve İngilizce. İlk açılışta tarayıcının dili seçilir, menüdeki EN/TR düğmesi değiştirir. `public/index.html` içinde veri tablolarının metinleri `'Türkçe|English'`, cümleler `_t('Türkçe', 'English')` biçimindedir. Yeni metni iki dilde yaz.
+
 ## Bilgisayarda çalıştır
 
 ```bash
