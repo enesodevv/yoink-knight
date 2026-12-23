@@ -13,8 +13,8 @@ android {
         applicationId 'com.enesodev.yoinkknight' // yayından sonra değiştirilemez
         minSdk 26
         targetSdk 36
-        versionCode 1 // Play'e her yüklemede artır
-        versionName '1.0'
+        versionCode 2 // Play'e her yüklemede artır
+        versionName '1.0.1'
     }
     // Site ve uygulama aynı oyunu kullanır
     sourceSets.main.assets.srcDirs = ['../../public']

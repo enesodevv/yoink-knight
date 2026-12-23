@@ -71,6 +71,7 @@ public class MainActivity extends Activity {
 
     /** Oyundayken duraklatır, molada oyuna döner, menüde uygulamadan çıkar. */
     private void geri() {
+        if ((ADRES + "privacy.html").equals(web.getUrl())) { web.loadUrl(ADRES + "index.html"); return; }
         web.evaluateJavascript("(()=>{const m=mode;if(m==='play')pause();else if(m==='pause')resume();return m})()",
                 m -> { if (m == null || m.equals("null") || m.equals("\"menu\"")) finish(); });
     }
@@ -116,13 +117,18 @@ public class MainActivity extends Activity {
             String url = r.getUrl().toString();
             try {
                 if (url.equals(ADRES + "index.html")) return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html"));
+                if (url.equals(ADRES + "privacy.html")) return new WebResourceResponse("text/html", "utf-8", getAssets().open("privacy.html"));
                 if (url.equals(ADRES + "jersey15.ttf")) return new WebResourceResponse("font/ttf", null, getAssets().open("jersey15.ttf"));
             } catch (IOException e) { /* aşağıda 404 */ }
             return new WebResourceResponse("text/plain", "utf-8", 404, "Yok", null, new ByteArrayInputStream(new byte[0]));
         }
 
         @Override
-        public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return true; }
+        public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+            // Yalnızca paketteki iki sayfa arasında gezilir
+            String url = r.getUrl().toString();
+            return !url.equals(ADRES + "index.html") && !url.equals(ADRES + "privacy.html");
+        }
 
         /** Bellek yetmeyip sayfa süreci kapanırsa uygulama çökmesin, oyun yeniden açılsın. */
         @Override
