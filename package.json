@@ -1,0 +1,14 @@
+{
+  "name": "yoink-knight",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dene": "wrangler dev",
+    "yayinla": "wrangler deploy",
+    "test": "node --test test/*.test.js",
+    "test:api": "node test/api.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

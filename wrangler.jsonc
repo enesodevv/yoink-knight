@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Adresin ilk parçası: <name>.<hesabın>.workers.dev
+  "name": "yoink-knight",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "public" },
+  // Kimlik yazmıyoruz: ilk yayında Cloudflare veritabanını oluşturur
+  "d1_databases": [{ "binding": "DB", "database_name": "yoink-knight" }],
+  "ratelimits": [
+    { "name": "KATIL", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } },
+    { "name": "YAZ", "namespace_id": "4102", "simple": { "limit": 40, "period": 60 } }
+  ]
+}
