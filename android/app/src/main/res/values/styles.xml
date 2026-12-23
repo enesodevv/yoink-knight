@@ -1,0 +1,8 @@
+<resources>
+    <color name="gece">#1d2140</color>
+    <color name="kirmizi">#d8344f</color>
+    <style name="Oyun" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/gece</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28" xmlns:tools="http://schemas.android.com/tools">shortEdges</item>
+    </style>
+</resources>

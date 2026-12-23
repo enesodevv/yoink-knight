@@ -7,7 +7,7 @@ const root = new URL('./public/', import.meta.url);
 export function headers() {
   const html = readFileSync(new URL('index.html', root), 'utf8');
   const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
-  const csp = [`default-src 'none'`, `script-src ${hashes.join(' ')}`, `style-src 'unsafe-inline' https://fonts.googleapis.com`, `font-src https://fonts.gstatic.com`,
+  const csp = [`default-src 'none'`, `script-src ${hashes.join(' ')}`, `style-src 'unsafe-inline'`, `font-src 'self'`,
     `img-src 'self' data:`, `connect-src 'none'`, `base-uri 'none'`, `form-action 'none'`, `frame-ancestors 'none'`].join('; ');
   return `/*
   Content-Security-Policy: ${csp}

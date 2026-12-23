@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+
+// İmza bilgisi repoya girmez: android/imza/
+def imza = new Properties()
+def imzaDosyasi = rootProject.file('imza/imza.properties')
+if (imzaDosyasi.exists()) imzaDosyasi.withInputStream { imza.load(it) }
+
+android {
+    namespace 'com.enesodev.yoinkknight'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'com.enesodev.yoinkknight' // yayından sonra değiştirilemez
+        minSdk 26
+        targetSdk 36
+        versionCode 1 // Play'e her yüklemede artır
+        versionName '1.0'
+    }
+    // Site ve uygulama aynı oyunu kullanır
+    sourceSets.main.assets.srcDirs = ['../../public']
+    signingConfigs {
+        if (imzaDosyasi.exists()) release {
+            storeFile rootProject.file('imza/' + imza.dosya)
+            storePassword imza.sifre
+            keyAlias imza.ad
+            keyPassword imza.sifre
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (imzaDosyasi.exists()) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
