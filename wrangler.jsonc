@@ -1,16 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "yoink-knight",
-  // Tek adres: DNS kaydını ve sertifikayı yayınlarken Cloudflare oluşturur
+  // Yalnızca sayfa sunulur: sunucu kodu ve veritabanı yok
+  "assets": { "directory": "public" },
+  "compatibility_date": "2026-12-01",
   "routes": [{ "pattern": "play.enesodev.com", "custom_domain": true }],
   "workers_dev": false,
-  "preview_urls": false,
-  "main": "src/worker.js",
-  "compatibility_date": "2026-12-01",
-  "assets": { "directory": "public" },
-  "d1_databases": [{ "binding": "DB", "database_name": "yoink-knight", "database_id": "58f6d851-9dfb-42d2-a3c9-e6ae0469ce7b" }],
-  "ratelimits": [
-    { "name": "KATIL", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } },
-    { "name": "YAZ", "namespace_id": "4102", "simple": { "limit": 40, "period": 60 } }
-  ]
+  "preview_urls": false
 }

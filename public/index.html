@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <title>Yoink Knight</title>
-<meta name="claude:search" content="Piksel görünümlü, tarayıcıda oynanan hızlı arena oyunu. Silahsız bir şövalye üstüne atılan ok, balta, tavuk, karpuz gibi sekiz eşyayı son anda havada kapıp geri fırlatır. Çayır, buz pisti, gece pazarı ve yanardağ arenalarında patronlarla dövüşür, dalga aralarında güç kartı seçer. Herkesin aynı dalgaları oynadığı günlük arena ve ortak skor tablosu vardır. Klavye veya dokunmatikle oynanır. Pixel art dodge and catch arena action game.">
+<meta name="claude:search" content="Piksel görünümlü, tarayıcıda oynanan hızlı arena oyunu. Silahsız bir şövalye üstüne atılan ok, balta, tavuk, karpuz gibi sekiz eşyayı son anda havada kapıp geri fırlatır. Çayır, buz pisti, gece pazarı ve yanardağ arenalarında patronlarla dövüşür, dalga aralarında güç kartı seçer. Her gün değişen bir günlük arena vardır. Klavye veya dokunmatikle oynanır. Pixel art dodge and catch arena action game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Silahsız bir şövalyesin: üstüne atılan oku, baltayı, tavuğu son anda kap ve geri fırlat. Ücretsiz, tarayıcıda oynanan piksel arena oyunu.">
 <meta property="og:title" content="Yoink Knight"><meta property="og:description" content="Üstüne atılanı kap, geri fırlat! Catch what they throw, hurl it right back."><meta property="og:type" content="website"><meta name="theme-color" content="#1d2140">
@@ -41,18 +41,8 @@ h1{font-size:50px;font-weight:400;line-height:1;margin:0 0 8px}
 #pause section{background:var(--navy);width:min(100%,400px);padding:20px;display:grid;gap:14px;box-shadow:0 0 0 4px #11142b,0 0 0 8px var(--red),0 0 0 12px #11142b}
 #pause h2{font-size:40px;font-weight:400;line-height:1;margin:0}#pause p{margin:0;color:#c9d0f5}
 .snd{display:grid;grid-template-columns:1fr 1fr;gap:12px}#best{margin:0 0 10px!important}
-#duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#duo button{line-height:1.1;text-align:left;padding:7px 12px 10px}#duo small{display:block;font-size:17px;color:#ffe0e6}
-#daily{background:var(--red)}#duo #open small{color:#c9d0f5}
-#board{position:fixed;inset:0;z-index:2;display:grid;place-items:safe center;padding:16px;background:#11142bdd;overflow:auto;touch-action:auto}
-#board section{background:var(--navy);width:min(100%,520px);padding:20px;box-shadow:0 0 0 4px #11142b,0 0 0 8px var(--yel),0 0 0 12px #11142b}
-#board h2{font-size:40px;font-weight:400;line-height:1;margin:0 0 14px}#board p{margin:0 0 12px;color:#c9d0f5;font-size:19px}
-#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}#tabs button{padding:6px 4px 9px}#tabs button[aria-pressed=true]{background:var(--yel);color:#2b1c05}
-#rows{list-style:none;margin:0 0 14px;padding:0;max-height:46vh;overflow:auto}
-#rows li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;padding:7px 10px;background:#2a2f55;margin-bottom:4px}#rows li.me{background:#5a2440}#rows li:nth-child(-n+3) i{color:var(--yel)}
-#rows i{font-style:normal}#rows span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rows small{font-size:17px;color:#c9d0f5;display:block}#rows b{font-weight:400}
-#join{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:0 0 14px}#join label,#jerr{grid-column:1/-1;font-size:19px}#jerr{color:#ff9aac;margin:0}#jerr:empty{display:none}
-#join input{font:inherit;color:#fff;background:#11142b;border:0;min-height:46px;padding:6px 12px;user-select:text;-webkit-user-select:text;box-shadow:0 0 0 3px #39406f}#join input:focus{outline:3px solid var(--yel);outline-offset:3px}
-#leave{width:100%;margin-top:14px;font-size:18px;background:#2a2f55}
+#duo{display:grid;margin-top:14px}#duo button{line-height:1.1;text-align:left;padding:7px 12px 10px}#duo small{display:block;font-size:17px;color:#ffe0e6}
+#daily{background:var(--red)}
 #copy{width:100%;margin-top:12px}
 #pick{position:fixed;inset:0;display:grid;align-content:safe center;justify-items:center;gap:18px;padding:16px;background:#11142bcc;overflow:auto;touch-action:auto}
 #pick h2{font-size:38px;font-weight:400;line-height:1.05;margin:0;text-align:center}
@@ -77,18 +67,18 @@ h1{font-size:50px;font-weight:400;line-height:1;margin:0 0 8px}
 <button id="pz" aria-label="Duraklat" data-a="Duraklat|Pause" hidden><i></i></button>
 <div id="pause" hidden><section><h2 data-l="Mola|Paused">Mola</h2><p id="pinfo"></p><button id="res" class="go" data-l="Devam|Resume">Devam</button><div class="snd"><button data-snd="music"></button><button data-snd="mute"></button></div><button id="quit" data-l="Turu bitir|End run">Turu bitir</button></section></div>
 <div id="pick" hidden><h2 data-l="Bir güç seç|Pick a power">Bir güç seç</h2><div id="cards"></div><span id="phint"></span></div>
-<div id="board" hidden><section><h2 data-l="Skor tablosu|Leaderboard">Skor tablosu</h2><div id="tabs"><button data-t="0" data-l="Bugün|Today">Bugün</button><button data-t="1" data-l="Dün|Yesterday">Dün</button><button data-t="2" data-l="Tüm zamanlar|All time">Tüm zamanlar</button></div><p id="bnote" role="status"></p><form id="join" hidden><label for="nick" data-l="Takma adın (tabloda herkese görünür)|Your nickname (everyone on the board can see it)">Takma adın (tabloda herkese görünür)</label><input id="nick" maxlength="16" autocomplete="off" spellcheck="false" enterkeyhint="done"><button data-l="Katıl|Join">Katıl</button><p id="jerr" role="alert"></p></form><ol id="rows"></ol><button id="bclose" class="go" data-l="Kapat|Close">Kapat</button><button id="leave" hidden></button></section></div>
 <div id="menu"><section id="card">
  <div class="top"><h1 id="head">Yoink Knight</h1><button id="lang"></button></div>
  <p id="msg"></p>
  <button id="go" class="go"></button>
  <button id="copy" hidden></button>
- <div id="duo"><button id="daily"></button><button id="open"></button></div>
+ <div id="duo"><button id="daily"></button></div>
  <div id="maps"></div>
  <div id="feats"></div><p id="goal"></p>
  <p id="best"></p><div class="snd"><button data-snd="music"></button><button data-snd="mute"></button></div>
 </section></div>
 <script>
+if(location.protocol==='http:'&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))location.replace('https:'+location.href.slice(5));
 const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
 
@@ -212,7 +202,7 @@ function blocked(a,b){if(!G.st.length)return false;for(let i=1;i<9;i++)if(solid(
 function enter(leg){G.leg=leg;G.ar=(leg+(G.daily?.off||0))%4;G.wv=0;G.pr=[];G.my=[];G.gr=[];G.vent=[];G.vt=2;G.wipe=.7;stalls();if(leg>G.leg0&&G.p.hp<G.max)G.p.hp++;G.next=1.1;say(_s(AR[G.ar].n),'#ffd34d')}
 
 function begin(daily){const D=daily===true?dayInfo(dayKey()):null,pr=!D&&S.pick>S.open,mx=D?.tw[0]==='can'?2:pr?5:3,leg0=D?0:S.pick;G={daily:D,pw:{},got:0,tc:0,practice:pr,max:mx,leg0,bosses:0,help:0,gr:[],st:[],vent:[],wv:0,p:{vx:0,vy:0,x:(A.l+A.r)/2,y:(A.t+A.b)/2+20,fx:1,fy:0,dash:0,cool:0,inv:1,hp:mx,hold:null,again:0},en:[],pr:[],my:[],fx:[],txt:[],wave:0,score:0,combo:0,ct:0,close:0,catches:0,used:{},hit:0,next:.6,t:0,king:0};
- mode='play';S.runs++;save();G.run=web&&!pr?api('POST','run',D?{day:D.k}:{arena:S.pick}).then(q=>q.run||null):null;$('menu').hidden=true;$('hud').hidden=false;$('act').hidden=!touch;$('pz').hidden=false;wake();$('go').blur();enter(leg0);if(D){say(_s(D.tw[1])+'!','#ffd34d');if(D.tw[0]==='kart')G.gift=1}hud()}
+ mode='play';S.runs++;save();$('menu').hidden=true;$('hud').hidden=false;$('act').hidden=!touch;$('pz').hidden=false;wake();$('go').blur();enter(leg0);if(D){say(_s(D.tw[1])+'!','#ffd34d');if(D.tw[0]==='kart')G.gift=1}hud()}
 function hud(){const p=G.p;$('hearts').textContent='♥'.repeat(p.hp)+'♡'.repeat(Math.max(0,G.max-p.hp));$('wave').textContent=G.practice?_t('Antrenman','Practice'):`${_s(AR[G.ar].n)} ${G.wv}/6`;$('score').textContent=G.score+(G.combo>1?`  x${mult()}`:'');
  $('act').textContent=p.hold?_t('Fırlat','Throw'):_t('Yakala','Catch');$('act').className=p.hold?'full':''}
 const mult=()=>1+Math.min(9,G.combo>>1);
@@ -273,7 +263,7 @@ function onHit(m,e){const R=m.root||m;
 function hive(m){m.dead=1;burst(m.x,m.y,'#ffd34d',12,90);const n=4+3*U('kovan');for(let i=0;i<n;i++)mine('ari',m.x,m.y,i*6.283/n+.4,120,m);beep(500,.4,'sawtooth',.03,620)}
 function hurt(why){const p=G.p;if(p.inv>0||p.dash>0||mode!=='play')return;p.hp--;p.inv=1.3;if(U('diken')){const R=48+20*U('diken');G.fx.push({ring:1,x:p.x,y:p.y,l:.25,k:R/36});for(const e of G.en)if(!e.dead&&hyp(e,p)<R+e.r*.4)strike(e,null)}G.hit++;G.combo=0;shake=7;slow=.12;burst(p.x,p.y-4,'#d8344f',16,120);beep(160,.3,'sawtooth',.08,50);hud();if(p.hp<=0)over(why)}
 function over(why){mode='dying';tip('');G.end=1.1;G.why=why;beep(400,.7,'square',.06,60)}
-function menu(){mode='menu';const D=G.daily,dd=D&&S.days[D.k],old=D?dd?.s||0:S.bests[G.leg0],rec=!G.practice&&G.score>old;if(D){S.days[D.k]={s:Math.max(old,G.score),w:rec?G.wave:dd?.w||G.wave,n:(dd?.n||0)+1};for(const k of Object.keys(S.days).sort().slice(0,-7))delete S.days[k]}else if(rec)S.bests[G.leg0]=G.score;S.best=Math.max(...S.bests);if(rec)sync();if(!G.practice&&G.run)report();save();$('menu').hidden=false;$('hud').hidden=true;$('act').hidden=true;$('stick').hidden=true;$('pz').hidden=true;$('say').className='';rest();
+function menu(){mode='menu';const D=G.daily,dd=D&&S.days[D.k],old=D?dd?.s||0:S.bests[G.leg0],rec=!G.practice&&G.score>old;if(D){S.days[D.k]={s:Math.max(old,G.score),w:rec?G.wave:dd?.w||G.wave,n:(dd?.n||0)+1};for(const k of Object.keys(S.days).sort().slice(0,-7))delete S.days[k]}else if(rec)S.bests[G.leg0]=G.score;S.best=Math.max(...S.bests);save();$('menu').hidden=false;$('hud').hidden=true;$('act').hidden=true;$('stick').hidden=true;$('pz').hidden=true;$('say').className='';rest();
  G.res={D,rec,old};G.dead=performance.now();text()}
 const powers=()=>Object.entries(G.pw).map(([k,l])=>_s(POW[k][0])+(l>1?' '+l:'')).join(', ');
 // Menünün bütün yazıları: tur bittiyse sonuç, değilse karşılama. Dil değişince yeniden çağrılır
@@ -284,7 +274,7 @@ function text(){document.documentElement.lang=en?'en':'tr';for(const e of docume
   const K=touch?_t('Yakala tuşuna bas','tap Catch'):_t('boşluğa bas','press space'),M=touch?_t('Yürümek için parmağını sahada sürükle.','Drag on the field to walk.'):_t('Yürümek için ok tuşları ya da WASD.','Walk with the arrow keys or WASD.');
   $('msg').textContent=_t(`Turnuvaya geldin ama kılıcını evde unuttun. Üstüne atılan şey sana değmeden hemen önce ${K}: havada kaparsın. Bir daha basınca fırlatırsın. Elin doluyken kaçamazsın! ${M}`,`You made it to the tournament but left your sword at home. Right before something hits you, ${K} to snatch it out of the air. ${touch?'Tap':'Press'} again to throw it. You can’t dodge with your hands full! ${M}`)}
  else{const{D,rec,old}=q,n=old-G.score,pw=powers();
-  $('head').textContent=G.practice?_t('Antrenman bitti','Practice over'):rec?(D?_t('Günün en iyisi!','Best of the day!'):_t('Yeni rekor!','New record!')):!G.why?_t('Turu bıraktın','Run ended'):G.why==='tavuk'?_t('Tavuğa yenildin','Beaten by a chicken'):_t('Yere serildin','Knocked out');
+  $('head').textContent=G.practice?_t('Antrenman bitti','Practice over'):rec?(D?_t('Bugünkü rekorun!','Your best today!'):_t('Yeni rekor!','New record!')):!G.why?_t('Turu bıraktın','Run ended'):G.why==='tavuk'?_t('Tavuğa yenildin','Beaten by a chicken'):_t('Yere serildin','Knocked out');
   $('msg').textContent=`${pts(G.score)}, ${_s(AR[G.ar].n)} ${waveN(G.wv)}, ${_t(`${G.catches} yakalayış`,`${G.catches} catch${G.catches===1?'':'es'}`)}. `+(G.why?`${_t('Son darbe','Last hit')}: ${low(_s(NAME[G.why]))}. `:'')+(rec||G.practice||!G.why?'':old>80&&n<=80?_t(`Rekora ${n+1} puan kalmıştı!`,`Just ${pts(n+1)} short of your record!`):G.wv===5?_t('Patron bir sonraki dalgadaydı!','The boss was one wave away!'):'')+(pw?` ${_t('Güçlerin','Your powers')}: ${pw}.`:'');
   $('go').textContent=touch?_t('Tekrar','Play again'):_t('Tekrar (boşluk)','Play again (space)')}
  list()}
@@ -308,60 +298,18 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 function sounds(){for(const b of document.querySelectorAll('[data-snd]'))b.textContent=b.dataset.snd==='mute'?(S.mute?_t('Efektler kapalı','Sound off'):_t('Efektler açık','Sound on')):(S.music?_t('Müzik açık','Music on'):_t('Müzik kapalı','Music off'))}
 for(const b of document.querySelectorAll('[data-snd]'))b.onclick=()=>{const k=b.dataset.snd;S[k]=!S[k];wake();save();sounds()};
 
-/* ---------- Ortak skor tablosu: scores/<oyuncu> = {b:[arena rekorları], d:{gün:[puan,dalga]}} ---------- */
+/* ---------- Günün arenası düğmesi ---------- */
 function again(){begin(!!G?.daily)}
-const num=v=>Math.max(0,Math.min(1e7,Math.floor(+v)||0));
-let db,user,uid=null,rows=null,fresh=false,ro=false,state='wait',busy=false,tab=0,names={},drawn=0;
-const mine_=()=>rows?.find(x=>x.id===uid);
-/* Kendi sitesindeyken: /api altındaki skor servisi */
-const WK='yoink-knight-oyuncu';let web=false,who=null,wb={},pend=[],sending=false,wnote='';
-try{const o=JSON.parse(localStorage.getItem(WK)||'{}');who=o.who||null;pend=Array.isArray(o.pend)?o.pend:[]}catch{}
-const keep=()=>{try{localStorage.setItem(WK,JSON.stringify({who,pend}))}catch{}};
-async function api(m,path,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const q=await fetch('/api/'+path,{method:m,signal:c.signal,headers:{...(body?{'content-type':'application/json'}:{}),...(who?{authorization:`Bearer ${who.id}.${who.token}`}:{})},body:body?JSON.stringify(body):undefined}),j=await q.json();return{ok:q.ok,status:q.status,...j}}catch{return{ok:false,status:0}}finally{clearTimeout(t)}}
-async function load(t){const q=await api('GET','board?tab='+t);if(q.ok&&Array.isArray(q.rows)){web=true;state='on';wb[t]=q;if(who&&q.name===null){who=null;keep()}}else state=web?'slow':'off';home();return q.ok}
-// Tur sonucu önce cihaza yazılır; ad seçilince ya da bağlantı gelince gönderilir
-async function flush(){if(!web||!who||sending)return;sending=true;let sent=false;
- while(pend.length){const x=pend[0],q=await api('POST','score',x);if(!q.ok&&(q.status===0||q.status===429||q.status>=500)){wnote='Son skorun henüz gönderilemedi, sonra yeniden denenecek.|Your last score has not been sent yet. It will be retried later.';break}if(q.status===401){who=null;keep();break}wnote=q.ok?'':'Son turun kaydedilemedi.|Your last run could not be saved.';pend=pend.filter(o=>o!==x);keep();sent=true}
- sending=false;if(sent){await load(0);board()}}
-async function report(){const g=G,id=await g.run;if(!id||!g.score)return;pend.push({run:id,score:g.score,wave:g.wave,catches:g.catches});pend=pend.sort((a,b)=>b.score-a.score).slice(0,10);keep();home();flush()}
-$('join').onsubmit=async e=>{e.preventDefault();$('jerr').textContent='';const q=await api('POST','join',{name:$('nick').value});if(q.ok){who={id:q.id,token:q.token,name:q.name};keep();$('jerr').textContent='';await flush();await load(tab);board();$('bclose').focus()}
- else $('jerr').textContent=_s({isim:'Bu ad olmaz. 2-16 karakter: harf, rakam, boşluk, nokta, tire.|That name won’t work. Use 2-16 letters, numbers, spaces, dots or dashes.',dolu:'Bu ad alınmış, başka bir tane dene.|That name is taken, try another.',yavas:'Biraz hızlı gittin, bir dakika sonra dene.|Too fast! Try again in a minute.'}[q.error]||'Bağlantı kurulamadı, yeniden dene.|Could not connect, try again.')};
-let sure=0;$('leave').onclick=async()=>{if(!sure){sure=1;$('leave').textContent=_t('Emin misin? Adın ve tüm skorların silinir','Are you sure? Your name and all scores will be deleted');return}const q=await api('DELETE','me');if(q.ok||q.status===401){who=null;pend=[];wnote='';keep();await load(tab)}else wnote='Silinemedi, yeniden dene.|Could not delete it, try again.';board()};
-
-async function connect(){const C=window.claude;if(!C?.use){await load(0);flush();return board()}
- const t=setTimeout(()=>{if(!rows){state='slow';board()}},10000);
- try{[db,user]=await Promise.all([C.use('db'),C.use('user')]);if(!db){clearTimeout(t);state='off';return board()}
-  uid=await user?.id?.()||null;ro=!uid||await user.can('data.write')===false;
-  db.collection('scores').onSnapshot(q=>{rows=q.docs.map(x=>{const v=x.data()||{},b=Array.isArray(v.b)?v.b.slice(0,4).map(num):[],d={};for(const k in(v.d&&typeof v.d==='object'?v.d:{}))if(Array.isArray(v.d[k]))d[k]=[num(v.d[k][0]),num(v.d[k][1])];return{id:x.id,b,d}});
-   state='on';if(!q.metadata.fromCache){clearTimeout(t);if(!fresh){fresh=true;sync()}}board();home()},()=>{clearTimeout(t);state='off';board()})
- }catch{clearTimeout(t);state='off';board()}}
-// Cihazdaki en iyilerle ortak kayıttakileri birleştirir, yalnızca değişiklik varsa yazar
-async function sync(){if(!db||!uid||!fresh||ro||busy)return;const o=mine_()||{b:[],d:{}},b=S.bests.map((v,i)=>Math.max(num(v),o.b[i]||0)),d={...o.d};
- for(const k in S.days){const v=S.days[k];if(v.s>(d[k]?.[0]||0))d[k]=[num(v.s),num(v.w)]}for(const k of Object.keys(d).sort().slice(0,-7))delete d[k];
- if(!b.some(v=>v)&&!Object.keys(d).length)return;const key=x=>JSON.stringify([x.b,Object.entries(x.d).sort()]);if(key({b,d})===key({b:[0,1,2,3].map(i=>o.b[i]||0),d:o.d}))return;
- busy=true;let ok=false;try{await db.doc('scores/'+uid).set({b,d});ok=true}catch(e){if(e?.code==='invalid_argument')ro=true;else setTimeout(sync,4000+Math.random()*3000)}busy=false;
- if(ok){rows=(rows||[]).filter(x=>x.id!==uid).concat({id:uid,b,d});sync()}board();home()}
-function rank(t){const k=dayKey(t===1?1:0);return(rows||[]).map(x=>t===2?{id:x.id,s:Math.max(0,...x.b),n:_s(AR[x.b.indexOf(Math.max(...x.b))]?.n||'|')}:{id:x.id,s:x.d[k]?.[0]||0,n:x.d[k]&&waveN(x.d[k][1])}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||(a.id<b.id?-1:1))}
-function home(){const D=dayInfo(dayKey()),me=S.days[D.k],r=web?{length:wb[0]?.total||0}:rank(0),i=web?(wb[0]?.rows.find(x=>x.me)?.rank||0)-1:r.findIndex(x=>x.id===uid),el=(id,a,b)=>{const e=$(id),m=document.createElement('small');m.textContent=b;e.replaceChildren(a,m)};
- el('daily',_t('Günün arenası','Daily arena'),me?_t(`En iyin ${me.s}${i>=0?`, ${i+1}. sıra`:''}`,`Your best ${me.s}${i>=0?`, #${i+1}`:''}`):`${_s(AR[D.off].n)}, ${_s(D.tw[1])}`);const c=r.length>=1000?'1000+':r.length;el('open',_t('Skor tablosu','Leaderboard'),web&&!who&&pend.length?_t('Adını yaz, skorun girsin','Add your name to post it'):r.length?_t(`Bugün ${c} oyuncu`,`${c} player${c===1?'':'s'} today`):_t('Kim önde?','Who’s ahead?'))}
-async function board(){if($('board').hidden)return;const my=++drawn;for(const b of $('tabs').children)b.setAttribute('aria-pressed',+b.dataset.t===tab);
- const D=dayInfo(dayKey(tab===1?1:0)),all=web?(wb[tab]?.rows||[]):rank(tab),top=web?[...all]:all.slice(0,20),i=all.findIndex(x=>x.id===uid);if(!web&&i>=20)top.push(all[i]);$('join').hidden=!web||!!who;$('leave').hidden=!web||!who;sure=0;$('leave').textContent=who?_t(`${who.name}: adımı ve skorlarımı sil`,`${who.name}: delete my name and scores`):'';
- const intro=tab===2?_t('Tek turda alınan en yüksek puanlar.','Highest scores from a single run.'):`${dayName(D.k)}: ${_t(`${_s(AR[D.off].n)} ile başlıyor`,`starts in the ${_s(AR[D.off].n)}`)}. ${_s(D.tw[1])}: ${low(_s(D.tw[2]))}.`;
- $('bnote').textContent=state==='off'?_t('Ortak tabloya şu an ulaşılamıyor. Rekorların bu cihazda duruyor.','The leaderboard is unavailable right now. Your records are safe on this device.'):state==='slow'?_t('Tabloya henüz ulaşılamadı, deniyorum.','Still trying to reach the leaderboard.'):state==='wait'||web&&!wb[tab]?_t('Tablo yükleniyor.','Loading the leaderboard.'):(wnote?_s(wnote)+' ':'')+intro+(!web&&ro?_t(' Bu bağlantıyla yalnızca izleyebilirsin, skorun tabloya yazılmıyor.',' This link is view-only, so your score is not saved to the board.'):'')+(all.length?'':tab===1?_t(' Dün kimse oynamadı.',' Nobody played yesterday.'):_t(' Henüz skor yok, ilk sen ol!',' No scores yet, be the first!'));
- if(!web)try{const ps=await user?.profiles?.(top.map(x=>x.id));if(ps)names=ps}catch{}if(my!==drawn)return;
- $('rows').replaceChildren(...top.map(x=>{const li=document.createElement('li'),a=document.createElement('i'),n=document.createElement('span'),m=document.createElement('small'),b=document.createElement('b');const own=web?x.me:x.id===uid;a.textContent=(web?x.rank:all.indexOf(x)+1)+'.';n.textContent=web?x.name+(own?_t(' (sen)',' (you)'):''):(names[x.id]?.name||(x.id===uid?_t('Sen','You'):_t('Gizemli şövalye','Mystery knight')))+(x.id===uid&&names[x.id]?.name?_t(' (sen)',' (you)'):'');m.textContent=web?(tab===2?`${_s(AR[x.a]?.n||'|')}, `:'')+waveN(x.w):x.n||'';n.append(m);b.textContent=x.s;if(own)li.className='me';li.append(a,n,b);return li}))}
-function shut(){$('board').hidden=true;$('open').focus()}
-const show=async t=>{tab=t;board();if(web||!window.claude?.use){await load(t);if(tab===t)board()}};
-$('open').onclick=()=>{$('board').hidden=false;show(0);if(web&&!who)$('nick').focus();else $('bclose').focus();flush()};$('bclose').onclick=shut;$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.t)};
+function home(){const D=dayInfo(dayKey()),me=S.days[D.k],m=document.createElement('small');m.textContent=me?_t('Bugünkü en iyin ','Your best today ')+me.s:`${_s(AR[D.off].n)}, ${_s(D.tw[1])}`;$('daily').replaceChildren(_t('Günün arenası','Daily arena'),m)}
 $('daily').onclick=()=>begin(true);
-$('copy').onclick=async()=>{const D=G?.daily;if(!D)return;const v=S.days[D.k],t=_t(`Yoink Knight, ${dayName(D.k)} arenası (${_s(D.tw[1])}): ${pts(v.s)}, ${waveN(v.w)}. Geçebilir misin?`,`Yoink Knight, ${dayName(D.k)} arena (${_s(D.tw[1])}): ${pts(v.s)}, ${waveN(v.w)}. Can you beat it?`)+(web?' '+location.origin:'');try{await navigator.clipboard.writeText(t);$('copy').textContent=_t('Kopyalandı','Copied')}catch{$('copy').textContent=t}};
+$('copy').onclick=async()=>{const D=G?.daily;if(!D)return;const v=S.days[D.k],t=_t(`Yoink Knight, ${dayName(D.k)} arenası (${_s(D.tw[1])}): ${pts(v.s)}, ${waveN(v.w)}.`,`Yoink Knight, ${dayName(D.k)} arena (${_s(D.tw[1])}): ${pts(v.s)}, ${waveN(v.w)}.`)+(location.protocol==='https:'?' '+location.origin:'');try{await navigator.clipboard.writeText(t);$('copy').textContent=_t('Kopyalandı','Copied')}catch{$('copy').textContent=t}};
 
 /* ---------- Kontroller ---------- */
 const DIR={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'};
 addEventListener('keydown',e=>{if((e.code==='Escape'||e.code==='KeyP')&&mode!=='menu'){if(mode==='play'){e.preventDefault();pause()}else if(mode==='pause'){e.preventDefault();resume()}return}if(mode==='pause')return;
  if(mode==='pick'){const c=[...$('cards').children],i=c.indexOf(document.activeElement),n={Digit1:0,Digit2:1,Digit3:2,Numpad1:0,Numpad2:1,Numpad3:2}[e.code],d={l:-1,u:-1,r:1,d:1}[DIR[e.code]];
   if(n!==undefined)c[n]?.click();else if(d){e.preventDefault();c[i<0?(d>0?0:c.length-1):(i+d+c.length)%c.length].focus()}else if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(!e.repeat)c[i]?.click()}return}
- if(mode==='menu'){if(!$('board').hidden){if(e.code==='Escape')shut();return}if(e.code==='Space'&&e.target.tagName!=='BUTTON'&&!e.repeat&&performance.now()-(G?.dead||-999)>350){e.preventDefault();again()}return}
+ if(mode==='menu'){if(e.code==='Space'&&e.target.tagName!=='BUTTON'&&!e.repeat&&performance.now()-(G?.dead||-999)>350){e.preventDefault();again()}return}
  if(DIR[e.code]){keys[DIR[e.code]]=1;e.preventDefault()}else if(e.code==='Space'||e.code==='KeyJ'){e.preventDefault();if(!e.repeat)action()}});
 addEventListener('keyup',e=>{if(DIR[e.code])keys[DIR[e.code]]=0;if(e.code==='Space'&&mode!=='menu'&&mode!=='pause')e.preventDefault()});
 addEventListener('blur',()=>{keys={};pause()});
@@ -497,6 +445,6 @@ function hero(p){const fl=p.fx<0?-1:1,x=Math.round(p.x),dead=mode==='dying',b=p.
 const draw0=draw;draw=function(){draw0();if(G&&mode==='play'&&G.wipe>0){g.setTransform(1,0,0,1,0,0);const u=Math.min(1,G.wipe/.6);for(let i=0;i<8;i++)box('#1d2140',i%2?0:W*(1-u),i*H/8,W*u,H/8+1)}};
 let last=performance.now();
 function loop(t){let d=Math.min(.1,(t-last)/1000);last=t;while(d>0){step(Math.min(d,1/60));d-=1/60}music();draw();requestAnimationFrame(loop)}
-function start(d){if(d?.S)Object.assign(S,d.S);if(S.lang)en=S.lang==='en';resize();text();connect();requestAnimationFrame(loop)}
+function start(d){if(d?.S)Object.assign(S,d.S);if(S.lang)en=S.lang==='en';resize();text();requestAnimationFrame(loop)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));if(hot?.ready)hot.ready(start);else start(hot?.data??{});
 </script></body></html>

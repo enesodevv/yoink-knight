@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dene": "wrangler dev",
-    "yayinla": "wrangler deploy",
+    "dene": "node basliklar.mjs && wrangler dev",
+    "yayinla": "node basliklar.mjs && npm test && wrangler deploy",
     "test": "node --test test/*.test.js",
-    "test:api": "node test/api.mjs"
+    "basliklar": "node basliklar.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.177.0"
