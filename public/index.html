@@ -270,7 +270,7 @@ function onHit(m,e){const R=m.root||m;
 function hive(m){m.dead=1;burst(m.x,m.y,'#ffd34d',12,90);const n=4+3*U('kovan');for(let i=0;i<n;i++)mine('ari',m.x,m.y,i*6.283/n+.4,120,m);beep(500,.4,'sawtooth',.03,620)}
 function hurt(why){const p=G.p;if(p.inv>0||p.dash>0||mode!=='play')return;p.hp--;p.inv=1.3;if(U('diken')){const R=48+20*U('diken');G.fx.push({ring:1,x:p.x,y:p.y,l:.25,k:R/36});for(const e of G.en)if(!e.dead&&hyp(e,p)<R+e.r*.4)strike(e,null)}G.hit++;G.combo=0;shake=7;slow=.12;burst(p.x,p.y-4,'#d8344f',16,120);beep(160,.3,'sawtooth',.08,50);hud();if(p.hp<=0)over(why)}
 function over(why){mode='dying';tip('');G.end=1.1;G.why=why;beep(400,.7,'square',.06,60)}
-function menu(){mode='menu';const D=G.daily,dd=D&&S.days[D.k],old=D?dd?.s||0:S.bests[G.leg0],rec=!G.practice&&G.score>old;if(D){S.days[D.k]={s:Math.max(old,G.score),w:rec?G.wave:dd?.w||G.wave,n:(dd?.n||0)+1};for(const k of Object.keys(S.days).sort().slice(0,-7))delete S.days[k]}else if(rec)S.bests[G.leg0]=G.score;S.best=Math.max(...S.bests);if(rec)push();if(!G.practice&&G.run)report();save();$('menu').hidden=false;$('hud').hidden=true;$('act').hidden=true;$('stick').hidden=true;$('pz').hidden=true;$('say').className='';rest();
+function menu(){mode='menu';const D=G.daily,dd=D&&S.days[D.k],old=D?dd?.s||0:S.bests[G.leg0],rec=!G.practice&&G.score>old;if(D){S.days[D.k]={s:Math.max(old,G.score),w:rec?G.wave:dd?.w||G.wave,n:(dd?.n||0)+1};for(const k of Object.keys(S.days).sort().slice(0,-7))delete S.days[k]}else if(rec)S.bests[G.leg0]=G.score;S.best=Math.max(...S.bests);if(rec)sync();if(!G.practice&&G.run)report();save();$('menu').hidden=false;$('hud').hidden=true;$('act').hidden=true;$('stick').hidden=true;$('pz').hidden=true;$('say').className='';rest();
  $('copy').hidden=!D;$('copy').textContent='Sonucu kopyala';$('head').textContent=G.practice?'Antrenman bitti':rec?(D?'Günün en iyisi!':'Yeni rekor!'):!G.why?'Turu bıraktın':G.why==='tavuk'?'Tavuğa yenildin':'Yere serildin';
  $('msg').textContent=`${G.score} puan, ${AR[G.ar].n} ${G.wv}. dalga, ${G.catches} yakalayış. ${G.why?`Son darbe: ${NAME[G.why].toLocaleLowerCase('tr')}. `:''}`+(rec||G.practice||!G.why?'':old>80&&old-G.score<=80?`Rekora ${old-G.score+1} puan kalmıştı!`:G.wv===5?'Patron bir sonraki dalgadaydı!':'');
  const pw=Object.entries(G.pw);if(pw.length)$('msg').textContent+=` Güçlerin: ${pw.map(([k,l])=>POW[k][0]+(l>1?' '+l:'')).join(', ')}.`;
@@ -319,14 +319,14 @@ async function connect(){const C=window.claude;if(!C?.use){await load(0);flush()
  try{[db,user]=await Promise.all([C.use('db'),C.use('user')]);if(!db){clearTimeout(t);state='off';return board()}
   uid=await user?.id?.()||null;ro=!uid||await user.can('data.write')===false;
   db.collection('scores').onSnapshot(q=>{rows=q.docs.map(x=>{const v=x.data()||{},b=Array.isArray(v.b)?v.b.slice(0,4).map(num):[],d={};for(const k in(v.d&&typeof v.d==='object'?v.d:{}))if(Array.isArray(v.d[k]))d[k]=[num(v.d[k][0]),num(v.d[k][1])];return{id:x.id,b,d}});
-   state='on';if(!q.metadata.fromCache){clearTimeout(t);if(!fresh){fresh=true;push()}}board();home()},()=>{clearTimeout(t);state='off';board()})
+   state='on';if(!q.metadata.fromCache){clearTimeout(t);if(!fresh){fresh=true;sync()}}board();home()},()=>{clearTimeout(t);state='off';board()})
  }catch{clearTimeout(t);state='off';board()}}
 // Cihazdaki en iyilerle ortak kayıttakileri birleştirir, yalnızca değişiklik varsa yazar
-async function push(){if(!db||!uid||!fresh||ro||busy)return;const o=mine_()||{b:[],d:{}},b=S.bests.map((v,i)=>Math.max(num(v),o.b[i]||0)),d={...o.d};
+async function sync(){if(!db||!uid||!fresh||ro||busy)return;const o=mine_()||{b:[],d:{}},b=S.bests.map((v,i)=>Math.max(num(v),o.b[i]||0)),d={...o.d};
  for(const k in S.days){const v=S.days[k];if(v.s>(d[k]?.[0]||0))d[k]=[num(v.s),num(v.w)]}for(const k of Object.keys(d).sort().slice(0,-7))delete d[k];
  if(!b.some(v=>v)&&!Object.keys(d).length)return;const key=x=>JSON.stringify([x.b,Object.entries(x.d).sort()]);if(key({b,d})===key({b:[0,1,2,3].map(i=>o.b[i]||0),d:o.d}))return;
- busy=true;let ok=false;try{await db.doc('scores/'+uid).set({b,d});ok=true}catch(e){if(e?.code==='invalid_argument')ro=true;else setTimeout(push,4000+Math.random()*3000)}busy=false;
- if(ok){rows=(rows||[]).filter(x=>x.id!==uid).concat({id:uid,b,d});push()}board();home()}
+ busy=true;let ok=false;try{await db.doc('scores/'+uid).set({b,d});ok=true}catch(e){if(e?.code==='invalid_argument')ro=true;else setTimeout(sync,4000+Math.random()*3000)}busy=false;
+ if(ok){rows=(rows||[]).filter(x=>x.id!==uid).concat({id:uid,b,d});sync()}board();home()}
 function rank(t){const k=dayKey(t===1?1:0);return(rows||[]).map(x=>t===2?{id:x.id,s:Math.max(0,...x.b),n:AR[x.b.indexOf(Math.max(...x.b))]?.n}:{id:x.id,s:x.d[k]?.[0]||0,n:x.d[k]&&x.d[k][1]+'. dalga'}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||(a.id<b.id?-1:1))}
 function home(){const D=dayInfo(dayKey()),me=S.days[D.k],r=web?{length:wb[0]?.total||0}:rank(0),i=web?(wb[0]?.rows.find(x=>x.me)?.rank||0)-1:r.findIndex(x=>x.id===uid),el=(id,a,b)=>{const e=$(id),m=document.createElement('small');m.textContent=b;e.replaceChildren(a,m)};
  el('daily','Günün arenası',me?`En iyin ${me.s}${i>=0?`, ${i+1}. sıra`:''}`:`${AR[D.off].n}, ${D.tw[1]}`);el('open','Skor tablosu',web&&!who&&pend.length?'Adını yaz, skorun girsin':r.length?`Bugün ${r.length>=1000?'1000+':r.length} oyuncu`:'Kim önde?')}
