@@ -1,6 +1,6 @@
 # Reddit'ten test kullanıcısı toplama
 
-Kapalı test yayınlanınca GRUP ve TEST bağlantılarını doldur, sonra paylaş.
+Kapalı test 23 Aralık 2026'da yayınlandı, bağlantılar hazır.
 Topluluklar: r/AndroidClosedTesting, r/TestersCommunity. Paylaşmadan önce güncel kurallarını oku.
 
 ## Başlık
@@ -17,15 +17,13 @@ No ads, no purchases, no account, no permissions. It works offline and the downl
 
 **How to join (use the same Google account for every step)**
 
-1. Join the group: GRUP
-2. Open this link and tap "Become a tester": TEST
+1. Open this page, sign in and tap "Join group": https://groups.google.com/g/yoink-knight-testers/about
+2. Open this link and tap "Become a tester": https://play.google.com/apps/testing/com.enesodev.yoinkknight
 3. Install the game from Google Play on that page
 
 Please stay opted in for at least 14 days and play a run now and then. If something breaks or feels unfair, tell me in a comment. I'll use the feedback to fix the game.
 
 Leave your own links below and I'll join your test and keep it for 14 days too.
-
-Want a quick look first? It runs in the browser: https://play.enesodev.com
 
 ## Testçilere 7. gün mesajı
 

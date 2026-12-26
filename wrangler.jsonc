@@ -4,7 +4,7 @@
   // Yalnızca sayfa sunulur: sunucu kodu ve veritabanı yok
   "assets": { "directory": "public" },
   "compatibility_date": "2026-12-01",
-  "routes": [{ "pattern": "play.enesodev.com", "custom_domain": true }],
+  "routes": [{ "pattern": "yoinkknight.enesodev.com", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false
 }

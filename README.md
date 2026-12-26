@@ -2,10 +2,11 @@
 
 Silahsız bir şövalyesin: üstüne atılanı son anda kap, geri fırlat. Tarayıcıda oynanan piksel arena oyunu.
 
-Oyna: https://play.enesodev.com
+Oyna: https://yoinkknight.enesodev.com
 
 - `public/index.html`: oyunun tamamı
 - `basliklar.mjs`: sayfanın güvenlik başlıklarını üretir
+- `yonlendirme/`: eski adres play.enesodev.com'u yeni adrese yönlendirir. Google Play'deki gizlilik bağlantısı oradan geçtiği için kaldırma. Yayınlamak için: `npx wrangler deploy -c yonlendirme/wrangler.jsonc`
 - `arsiv/`: claude.ai sürümü ve ilk oyun denemesi, yayına girmez
 
 ## Diller

@@ -304,7 +304,7 @@ for(const b of document.querySelectorAll('[data-snd]'))b.onclick=()=>{const k=b.
 function again(){begin(!!G?.daily)}
 function home(){const D=dayInfo(dayKey()),me=S.days[D.k],m=document.createElement('small');m.textContent=me?_t('Bugünkü en iyin ','Your best today ')+me.s:`${_s(AR[D.off].n)}, ${_s(D.tw[1])}`;$('daily').replaceChildren(_t('Günün arenası','Daily arena'),m)}
 $('daily').onclick=()=>begin(true);
-$('copy').onclick=async()=>{const D=G?.daily;if(!D)return;const v=S.days[D.k],t=_t(`Yoink Knight, ${dayName(D.k)} arenası (${_s(D.tw[1])}): ${pts(v.s)}, ${waveN(v.w)}.`,`Yoink Knight, ${dayName(D.k)} arena (${_s(D.tw[1])}): ${pts(v.s)}, ${waveN(v.w)}.`)+' https://play.enesodev.com';try{await navigator.clipboard.writeText(t);$('copy').textContent=_t('Kopyalandı','Copied')}catch{$('copy').textContent=t}};
+$('copy').onclick=async()=>{const D=G?.daily;if(!D)return;const v=S.days[D.k],t=_t(`Yoink Knight, ${dayName(D.k)} arenası (${_s(D.tw[1])}): ${pts(v.s)}, ${waveN(v.w)}.`,`Yoink Knight, ${dayName(D.k)} arena (${_s(D.tw[1])}): ${pts(v.s)}, ${waveN(v.w)}.`)+' https://yoinkknight.enesodev.com';try{await navigator.clipboard.writeText(t);$('copy').textContent=_t('Kopyalandı','Copied')}catch{$('copy').textContent=t}};
 
 /* ---------- Kontroller ---------- */
 const DIR={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'};
